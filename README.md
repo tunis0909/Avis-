@@ -870,10 +870,94 @@ window.addEventListener('popstate', () => {
 
 </script>
 
-</body>
-</html>
-import zipfile
-p="/mnt/data/Hama - حماية حساب انستغرام-project.zip"
-with zipfile.ZipFile(p) as z:
-    print(z.read("Contact.dc.html").decode("utf-8","replace"))
-    
+<!-- CONTACT FORM -->
+
+<div class="contact-content reveal">
+
+  <h2 style="margin-bottom:15px">أرسل رسالتك</h2>
+
+  <label for="serviceName">الخدمة المختارة</label>
+
+  <input id="serviceName" type="text" readonly
+  value="مساعدة عامة"
+  style="width:100%;margin:10px 0;padding:14px;background:#13131f;border:1px solid #2a2a3d;border-radius:12px;color:#c4b5fd;font-family:Cairo">
+
+  <label for="problem">اكتب رسالتك هنا</label>
+
+  <textarea id="problem" rows="6"
+  placeholder="اكتب رسالتك بالتفصيل..."></textarea>
+
+  <div class="contact-links">
+
+    <button class="contact-row whatsapp"
+    onclick="sendMessage('whatsapp')">
+      🟢 إرسال عبر WhatsApp
+    </button>
+
+    <button class="contact-row instagram"
+    onclick="sendMessage('instagram')">
+      📷 إرسال عبر Instagram
+    </button>
+
+    <button class="contact-row email"
+    onclick="sendMessage('email')">
+      ✉️ إرسال عبر Gmail
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+function sendMessage(platform) {
+
+  const message = document.getElementById('problem').value.trim();
+  const service = document.getElementById('serviceName').value;
+
+  if (!message) {
+    alert('اكتب رسالتك أولا');
+    return;
+  }
+
+  const fullMessage =
+    'مرحبا Hama\n' +
+    'الخدمة: ' + service + '\n' +
+    'الرسالة: ' + message;
+
+  const encoded = encodeURIComponent(fullMessage);
+
+  if (platform === 'whatsapp') {
+
+    window.open(
+      'https://wa.me/21629293250?text=' + encoded,
+      '_blank'
+    );
+
+  }
+
+  else if (platform === 'email') {
+
+    window.location.href =
+      'mailto:mohamedtunis3331@gmail.com' +
+      '?subject=' + encodeURIComponent('رسالة من موقع Hama') +
+      '&body=' + encoded;
+
+  }
+
+  else if (platform === 'instagram') {
+
+    // نسخ الرسالة وفتح حساب Instagram
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(fullMessage);
+    }
+
+    window.open(
+      'https://instagram.com/mohamed_belm7rm2',
+      '_blank'
+    );
+
+    alert('تم نسخ رسالتك. الصقها في محادثة Instagram.');
+  }
+
+}
+</script>
